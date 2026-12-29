@@ -21,7 +21,7 @@ Both cards load once per page visit. Reload the page to see changes.
 
 | Card | Source |
 | --- | --- |
-| Playing (hidden when no game is running) | Discord activity through [Lanyard](https://github.com/Phineas/lanyard) |
+| Playing, or Coding when only an editor is open (hidden otherwise) | Discord activity through [Lanyard](https://github.com/Phineas/lanyard) |
 | Listening | Lanyard's Spotify track, then `musicSource`: the current track, or the last played one |
 
 All settings are in `live` in [`src/data.ts`](src/data.ts). Lanyard needs `discordId` and membership of its [Discord server](https://discord.gg/UrXF2cfJ7F).
@@ -44,4 +44,4 @@ Spotify logins expire after 6 months. When the Worker's address shows `login_req
 
 ### Previewing states
 
-In development, open `/?demo=` with `active`, `phone`, `last`, `long`, `idle`, `loading` or `unavailable`.
+In development, open `/?demo=` with `active`, `coding`, `phone`, `last`, `long`, `idle`, `loading` or `unavailable`.

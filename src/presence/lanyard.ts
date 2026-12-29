@@ -1,21 +1,21 @@
 import { getJson } from "./http";
-import type { Game, Track } from "./types";
+import type { Activity, Track } from "./types";
 
-/** Things Discord reports as "playing" that are not games. */
-const NOT_GAMES = new Set([
-  "code",
-  "visual studio code",
-  "visual studio",
-  "cursor",
-  "zed",
-  "neovim",
-  "intellij idea",
-  "pycharm",
-  "webstorm",
-  "android studio",
+/** Discord reports editors as "playing", just like games. Names are matched in lower case. */
+const EDITORS = new Map([
+  ["code", "Visual Studio Code"],
+  ["visual studio code", "Visual Studio Code"],
+  ["visual studio", "Visual Studio"],
+  ["cursor", "Cursor"],
+  ["zed", "Zed"],
+  ["neovim", "Neovim"],
+  ["intellij idea", "IntelliJ IDEA"],
+  ["pycharm", "PyCharm"],
+  ["webstorm", "WebStorm"],
+  ["android studio", "Android Studio"],
 ]);
 
-interface Activity {
+interface DiscordActivity {
   type: number;
   name: string;
   details?: string;
@@ -26,7 +26,7 @@ interface Activity {
 }
 
 interface LanyardData {
-  activities?: Activity[];
+  activities?: DiscordActivity[];
   spotify?: {
     track_id: string | null;
     song: string;
@@ -36,7 +36,7 @@ interface LanyardData {
   } | null;
 }
 
-function activityArt({ assets, application_id }: Activity): string | undefined {
+function activityArt({ assets, application_id }: DiscordActivity): string | undefined {
   const image = assets?.large_image;
   if (!image) return undefined;
   if (image.startsWith("mp:")) return `https://media.discordapp.net/${image.slice(3)}`;
@@ -46,16 +46,29 @@ function activityArt({ assets, application_id }: Activity): string | undefined {
   return undefined;
 }
 
-function toGame(data: LanyardData): Game | null {
-  const activity = data.activities?.find(
-    (a) => a.type === 0 && !NOT_GAMES.has(a.name.toLowerCase()),
-  );
-  if (!activity) return null;
+/** A running game, or else an open code editor. */
+function toActivity(data: LanyardData): Activity | null {
+  const playing = data.activities?.filter((a) => a.type === 0) ?? [];
+  const editorName = (a: DiscordActivity) => EDITORS.get(a.name.toLowerCase());
+
+  const game = playing.find((a) => !editorName(a));
+  if (game) {
+    return {
+      kind: "game",
+      name: game.name,
+      detail: game.details ?? game.state,
+      art: activityArt(game),
+      startedAt: game.timestamps?.start,
+    };
+  }
+
+  const editor = playing.at(0);
+  if (!editor) return null;
+  // Leaves out the details and artwork, which reveal file, workspace and language.
   return {
-    name: activity.name,
-    detail: activity.details ?? activity.state,
-    art: activityArt(activity),
-    startedAt: activity.timestamps?.start,
+    kind: "coding",
+    name: editorName(editor) ?? editor.name,
+    startedAt: editor.timestamps?.start,
   };
 }
 
@@ -75,10 +88,10 @@ function toTrack({ spotify }: LanyardData): Track | null {
 export async function fetchDiscord(
   userId: string,
   signal: AbortSignal,
-): Promise<{ track: Track | null; game: Game | null }> {
+): Promise<{ track: Track | null; activity: Activity | null }> {
   const { data } = await getJson<{ data: LanyardData }>(
     `https://api.lanyard.rest/v1/users/${userId}`,
     signal,
   );
-  return { track: toTrack(data), game: toGame(data) };
+  return { track: toTrack(data), activity: toActivity(data) };
 }

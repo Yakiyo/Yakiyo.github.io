@@ -24,7 +24,7 @@ export function pickTrack(discord: Live<Track>, music: Live<Track>): Live<Track>
 
 /** Looks everything up once per page load. The only entry point the cards use. */
 export function usePresence(): Presence {
-  const [discord, setDiscord] = useState<Presence>({ track: LOADING, game: LOADING });
+  const [discord, setDiscord] = useState<Presence>({ track: LOADING, activity: LOADING });
   const [music, setMusic] = useState<Live<Track>>(LOADING);
 
   useEffect(() => {
@@ -33,10 +33,13 @@ export function usePresence(): Presence {
     const signal = AbortSignal.any([abort.signal, AbortSignal.timeout(TIMEOUT_MS)]);
 
     const loadDiscord = async () => {
-      let next: Presence = { track: UNAVAILABLE, game: UNAVAILABLE };
+      let next: Presence = { track: UNAVAILABLE, activity: UNAVAILABLE };
       try {
-        const { track, game } = await fetchDiscord(live.discordId, signal);
-        next = { track: { state: "ready", value: track }, game: { state: "ready", value: game } };
+        const { track, activity } = await fetchDiscord(live.discordId, signal);
+        next = {
+          track: { state: "ready", value: track },
+          activity: { state: "ready", value: activity },
+        };
       } catch {
         // The cards show the unavailable state.
       }
@@ -58,5 +61,5 @@ export function usePresence(): Presence {
     return () => abort.abort();
   }, []);
 
-  return demo ?? { track: pickTrack(discord.track, music), game: discord.game };
+  return demo ?? { track: pickTrack(discord.track, music), activity: discord.activity };
 }

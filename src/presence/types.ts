@@ -15,7 +15,9 @@ export interface Track {
 /** Looks up the current or last played track, or null when there is none. */
 export type FetchTrack = (signal: AbortSignal) => Promise<Track | null>;
 
-export interface Game {
+/** What the visitor sees on the activity card. */
+export interface Activity {
+  kind: "game" | "coding";
   name: string;
   detail?: string;
   art?: string;
@@ -30,7 +32,7 @@ export type Live<T> =
 
 export interface Presence {
   track: Live<Track>;
-  game: Live<Game>;
+  activity: Live<Activity>;
 }
 
 export const LOADING = { state: "loading" } as const;

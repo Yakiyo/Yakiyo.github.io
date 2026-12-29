@@ -16,9 +16,25 @@ export function demoPresence(name: string): Presence | undefined {
             live: true,
           },
         },
-        game: {
+        activity: {
           state: "ready",
-          value: { name: "Sample game", detail: "Exploring", startedAt: now - 4_320_000 },
+          value: {
+            kind: "game",
+            name: "Sample game",
+            detail: "Exploring",
+            startedAt: now - 4_320_000,
+          },
+        },
+      };
+    case "coding":
+      return {
+        track: {
+          state: "ready",
+          value: { title: "Sample song", artist: "Sample artist", live: true },
+        },
+        activity: {
+          state: "ready",
+          value: { kind: "coding", name: "Visual Studio Code", startedAt: now - 2_700_000 },
         },
       };
     case "phone":
@@ -27,7 +43,7 @@ export function demoPresence(name: string): Presence | undefined {
           state: "ready",
           value: { title: "Sample song", artist: "Sample artist", live: true },
         },
-        game: { state: "ready", value: null },
+        activity: { state: "ready", value: null },
       };
     case "last":
       return {
@@ -46,7 +62,7 @@ export function demoPresence(name: string): Presence | undefined {
             },
           },
         },
-        game: { state: "ready", value: null },
+        activity: { state: "ready", value: null },
       };
     case "long":
       return {
@@ -60,9 +76,10 @@ export function demoPresence(name: string): Presence | undefined {
             live: true,
           },
         },
-        game: {
+        activity: {
           state: "ready",
           value: {
+            kind: "game",
             name: "The Very Long Game Name: Definitive Game of the Year Edition",
             detail: "Doing something with an unusually long description in the final chapter",
             art: "https://example.invalid/missing.png",
@@ -71,10 +88,10 @@ export function demoPresence(name: string): Presence | undefined {
         },
       };
     case "idle":
-      return { track: { state: "ready", value: null }, game: { state: "ready", value: null } };
+      return { track: { state: "ready", value: null }, activity: { state: "ready", value: null } };
     case "loading":
-      return { track: LOADING, game: LOADING };
+      return { track: LOADING, activity: LOADING };
     case "unavailable":
-      return { track: UNAVAILABLE, game: UNAVAILABLE };
+      return { track: UNAVAILABLE, activity: UNAVAILABLE };
   }
 }

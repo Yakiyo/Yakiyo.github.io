@@ -69,7 +69,7 @@ function describe(track: Track) {
 
 interface Props {
   track: Live<Track>;
-  /** On wide screens, fills the space the game card leaves when no game is running. */
+  /** On wide screens, fills the space the activity card leaves when it is hidden. */
   roomy: boolean;
   className?: string;
 }
