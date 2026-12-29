@@ -1,35 +1,22 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import path from 'node:path'
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { marked } from "marked";
+import { defineConfig, type Plugin } from "vite";
 
-// Vite config — https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
-  const emitSourcemaps = mode === 'development'
-
+/** Turns imported .md files into HTML strings at build time, so no parser is shipped. */
+function markdown(): Plugin {
   return {
-    base: process.env.PUBLIC_URL ? `${process.env.PUBLIC_URL}/` : '/',
-    build: {
-      sourcemap: emitSourcemaps ? 'inline' : false,
-      minify: !emitSourcemaps,
+    name: "markdown",
+    enforce: "pre",
+    async transform(source, id) {
+      if (!id.endsWith(".md")) return;
+      const html = await marked.parse(source);
+      return { code: `export default ${JSON.stringify(html)}`, map: null };
     },
-    plugins: [
-      react(),
-      tailwindcss(),
-    ],
-    resolve: {
-      alias: {
-        '@': path.resolve(import.meta.dirname, './src'),
-      },
-    },
-    server: {
-      host: '0.0.0.0',
-      port: parseInt(process.env.PORT || '8443'),
-      strictPort: true,
-    },
-    preview: {
-      host: '0.0.0.0',
-      port: parseInt(process.env.PORT || '8443'),
-    },
-  }
-})
+  };
+}
+
+export default defineConfig({
+  base: "/",
+  plugins: [markdown(), react(), tailwindcss()],
+});

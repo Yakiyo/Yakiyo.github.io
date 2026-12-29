@@ -1,49 +1,133 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-@import 'tailwindcss';
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-page: var(--page);
+  --color-tile: var(--tile);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-border: var(--border);
-  --font-sans: 'Instrument Sans', sans-serif;
-  --font-mono: 'DM Mono', monospace;
+  --color-on-accent: var(--on-accent);
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --background: #f5f4f0;
-  --foreground: #141412;
-  --card: #eeecea;
-  --card-foreground: #141412;
-  --primary: #141412;
-  --primary-foreground: #f5f4f0;
-  --muted: #dddbd6;
-  --muted-foreground: #6b6a65;
-  --accent: #d4562a;
-  --border: #c8c6c0;
+  color-scheme: dark;
+  --page: #171614;
+  --tile: #211f1c;
+  --ink: #f3f0e9;
+  --soft: #a8a297;
+  --line: #38342f;
+  --accent: #f0784a;
+  --on-accent: #171614;
 }
 
-html {
-  scroll-behavior: smooth;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f5f4f0;
+  --tile: #fffefb;
+  --ink: #141412;
+  --soft: #67645d;
+  --line: #d5d2ca;
+  --accent: #b8431b;
+  --on-accent: #fffefb;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: 'Instrument Sans', sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
-::selection {
-  background-color: var(--accent);
-  color: #fff;
+/* Styles for whatever content/intro.md contains. */
+.intro {
+  color: var(--soft);
+  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem);
+  line-height: 1.6;
+
+  > * + * {
+    margin-top: 1em;
+  }
+
+  h1 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.5rem + 5.5vw, 7rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  h2,
+  h3,
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  p,
+  ul,
+  ol {
+    max-width: 38em;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
-::-webkit-scrollbar {
-  width: 0px;
+.tile {
+  animation: settle 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

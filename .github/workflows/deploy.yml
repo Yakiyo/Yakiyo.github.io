@@ -28,6 +28,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Images are stored in Git LFS (see .gitattributes)
+          lfs: true
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -40,6 +43,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_LASTFM_API_KEY: ${{ vars.VITE_LASTFM_API_KEY }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

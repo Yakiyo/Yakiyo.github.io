@@ -3,7 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rayat's Portfolio</title>
+    <title>Rayat Bin Nasir</title>
+    <meta
+      name="description"
+      content="Rayat Bin Nasir, CSE undergrad in Dhaka. Command-line tools, open source and game development."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yakiyo.is-a.dev/" />
+    <meta property="og:title" content="Rayat Bin Nasir" />
+    <meta
+      property="og:description"
+      content="CSE undergrad in Dhaka. Command-line tools, open source and game development."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Runs before first paint so the page never flashes the wrong theme.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark" ? saved : system;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
