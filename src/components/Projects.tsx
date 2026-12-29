@@ -9,7 +9,7 @@ function RepoCard({ repo }: { repo: Repo }) {
       href={repo.url}
       target="_blank"
       rel="noreferrer"
-      className="tile group flex min-w-0 flex-col gap-4 border-t border-line py-5 transition-colors hover:border-accent md:min-h-40 md:justify-between md:rounded-2xl md:border md:bg-tile md:p-6"
+      className="tile group flex min-w-0 flex-col gap-4 border-t border-line py-5 hover:border-accent md:min-h-40 md:justify-between md:rounded-2xl md:border md:bg-tile md:p-6"
     >
       <div>
         <h3 className="flex items-start justify-between gap-4 font-display text-xl font-semibold md:text-2xl">
@@ -50,19 +50,9 @@ function RepoCard({ repo }: { repo: Repo }) {
 export function Projects() {
   return (
     <section id="projects" className="scroll-mt-4 pt-12">
-      <div className="flex items-baseline justify-between pb-4 md:pb-8">
-        <h2 className="font-display text-2xl font-semibold md:text-3xl">Projects</h2>
-        <a
-          href={`${profile.github}?tab=repositories`}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm text-soft hover:text-ink"
-        >
-          All repositories
-        </a>
-      </div>
+      <h2 className="pb-4 font-display text-2xl font-semibold md:pb-8 md:text-3xl">Projects</h2>
 
-      <ol className="relative mx-auto max-w-6xl md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-0.5 md:before:-translate-x-1/2 md:before:rounded-full md:before:bg-line">
+      <ol className="relative mx-auto max-w-6xl md:pb-10 md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-0.5 md:before:-translate-x-1/2 md:before:rounded-full md:before:bg-line">
         {repos.map((repo, i) => {
           const left = i % 2 === 0;
           return (
@@ -84,6 +74,17 @@ export function Projects() {
           );
         })}
       </ol>
+      <div className="flex justify-center max-md:border-t max-md:border-line max-md:pt-6">
+        <a
+          href={`${profile.github}?tab=repositories`}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 rounded-lg border border-line bg-tile px-4 py-2 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+        >
+          See all repos
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
     </section>
   );
 }

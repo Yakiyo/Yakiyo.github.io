@@ -2,6 +2,8 @@
 export const profile = {
   handle: "Yakiyo",
   email: "rayat1206@gmail.com",
+  /** Copied by the Discord button. */
+  discord: "yakiyo",
   /** The projects section shows this account's pinned repositories. */
   github: "https://github.com/Yakiyo",
   location: "Dhaka, Bangladesh",

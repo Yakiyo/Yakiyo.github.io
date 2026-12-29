@@ -23,6 +23,7 @@
   --line: #38342f;
   --accent: #5089e4;
   --on-accent: #171614;
+  --lift-shadow: 0 14px 32px rgb(0 0 0 / 0.5);
 }
 
 :root[data-theme="light"] {
@@ -34,6 +35,7 @@
   --line: #d5d2ca;
   --accent: #2f6bd0;
   --on-accent: #fffefb;
+  --lift-shadow: 0 14px 32px rgb(40 36 28 / 0.16);
 }
 
 @layer base {
@@ -110,6 +112,28 @@
 
 .tile {
   animation: settle 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  transition:
+    translate 0.2s ease-out,
+    scale 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+
+/* Lift tiles under the pointer. Phones have no hover and use flat rows instead. */
+@media (hover: hover) and (min-width: 48rem) {
+  .tile:hover,
+  a.tile:focus-visible {
+    /* Above its neighbours, so the shadow is not cut off. */
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--lift-shadow);
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 -4px;
+      /* Wide tiles set a smaller --lift so they grow by a similar amount. */
+      scale: var(--lift, 1.025);
+    }
+  }
 }
 
 @keyframes settle {

@@ -5,7 +5,7 @@ export function Contact({ className = "" }: { className?: string }) {
   return (
     <section
       id="contact"
-      className={`${tileClass} flex scroll-mt-4 flex-wrap items-end justify-between gap-6 sm:p-8 ${className}`}
+      className={`${tileClass} [--lift:1.006] flex scroll-mt-4 flex-wrap items-end justify-between gap-6 sm:p-8 ${className}`}
     >
       <div>
         <h2 className="font-display text-2xl font-semibold">Get in touch</h2>
