@@ -3,9 +3,9 @@ import { GameCard } from "./components/GameCard";
 import { Intro } from "./components/Intro";
 import { LocalTime } from "./components/LocalTime";
 import { NowPlaying } from "./components/NowPlaying";
-import { ProjectTile } from "./components/ProjectTile";
+import { Projects } from "./components/Projects";
 import { ThemeToggle } from "./components/ThemeToggle";
-import { profile, projects } from "./data";
+import { profile } from "./data";
 import { usePresence } from "./presence/usePresence";
 
 export function App() {
@@ -38,30 +38,7 @@ export function App() {
           </div>
         </div>
 
-        <section id="projects" className="scroll-mt-4 pt-12">
-          <div className="flex items-baseline justify-between pb-4">
-            <h2 className="font-display text-2xl font-semibold md:text-3xl">Projects</h2>
-            <a
-              href={`${profile.github}?tab=repositories`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm text-soft hover:text-ink"
-            >
-              All repositories
-            </a>
-          </div>
-          <div className="grid md:grid-cols-6 md:gap-4">
-            {projects.map((project, i) => (
-              <ProjectTile
-                key={project.name}
-                project={project}
-                large={i < 2}
-                className={i < 2 ? "md:col-span-3" : "md:col-span-2"}
-              />
-            ))}
-          </div>
-        </section>
-
+        <Projects />
         <Contact className="mt-8 md:mt-12" />
       </main>
     </div>

@@ -2,6 +2,8 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { marked } from "marked";
 import { defineConfig, type Plugin } from "vite";
+import { profile } from "./src/data.ts";
+import { pinnedRepos } from "./vite/pinned-repos.ts";
 
 /** Turns imported .md files into HTML strings at build time, so no parser is shipped. */
 function markdown(): Plugin {
@@ -18,5 +20,10 @@ function markdown(): Plugin {
 
 export default defineConfig({
   base: "/",
-  plugins: [markdown(), react(), tailwindcss()],
+  plugins: [
+    markdown(),
+    pinnedRepos(new URL(profile.github).pathname.slice(1)),
+    react(),
+    tailwindcss(),
+  ],
 });

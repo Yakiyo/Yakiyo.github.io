@@ -11,7 +11,9 @@ npm run dev
 
 The name and description at the top of the page come from [`content/intro.md`](content/intro.md). It is normal Markdown: the `#` line is the big heading, and paragraphs, links, bold text and lists all work. The dev server updates as you save, and the deployed site picks it up on the next push to `main`.
 
-Links, projects and the public IDs for the live cards are in [`src/data.ts`](src/data.ts). The browser tab title and link preview text are in [`index.html`](index.html).
+The projects are the account's pinned GitHub repositories, most starred first. They are looked up when the site is built, and the deployed site rebuilds daily. To change them, change your pins or the repository descriptions on GitHub. Building locally needs the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`.
+
+Links and the public IDs for the live cards are in [`src/data.ts`](src/data.ts). The browser tab title and link preview text are in [`index.html`](index.html).
 
 ## Live cards
 

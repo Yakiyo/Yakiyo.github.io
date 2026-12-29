@@ -4,6 +4,9 @@ on:
   # Trigger the workflow on push to main
   push:
     branches: [main]
+  # Rebuild daily so pinned repositories and star counts stay current
+  schedule:
+    - cron: "17 3 * * *"
   # Allows manual triggering from the Actions tab
   workflow_dispatch:
 
@@ -43,6 +46,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Lets the build look up pinned repositories
+          GH_TOKEN: ${{ github.token }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
