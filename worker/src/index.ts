@@ -36,6 +36,7 @@ interface Track {
   url?: string;
   live: boolean;
   playedAt?: number;
+  previous?: Track;
 }
 
 const SCOPES = "user-read-currently-playing user-read-recently-played";
@@ -144,10 +145,16 @@ async function findTrack(env: Env): Promise<Track | null> {
 
   const recent = await getPlayer<{ items: { track: SpotifyTrack; played_at: string }[] }>(
     env,
-    "recently-played?limit=1",
+    "recently-played?limit=10",
   );
-  const last = recent?.items[0];
-  return last ? toTrack(last.track, false, Date.parse(last.played_at)) : null;
+  const played = (recent?.items ?? []).map((item) =>
+    toTrack(item.track, false, Date.parse(item.played_at)),
+  );
+  const last = played.at(0);
+  if (!last) return null;
+  // Skip repeats, so a song on loop is not shown twice.
+  const previous = played.find((t) => t.title !== last.title || t.artist !== last.artist);
+  return { ...last, previous };
 }
 
 function json(body: unknown, status = 200): Response {
@@ -206,7 +213,14 @@ async function callback(request: Request, env: Env, url: URL): Promise<Response>
     redirect_uri: `${url.origin}/callback`,
   });
   if (!response.ok) {
-    return new Response("Spotify refused the login. Check the client ID and secret.", {
+    const { error } = await response
+      .json<{ error?: string }>()
+      .catch((): { error?: string } => ({}));
+    const advice =
+      error === "invalid_client"
+        ? "The client ID or secret is wrong. Set them again with wrangler secret put."
+        : "Open /login to try again. Reloading this page won't work.";
+    return new Response(`Spotify refused the login (${error ?? response.status}). ${advice}`, {
       status: 502,
     });
   }

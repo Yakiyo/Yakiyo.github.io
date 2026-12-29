@@ -1,10 +1,15 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "portfolio-now-playing",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  // Holds the Spotify login. The first deploy creates it and fills in its id here.
-  "kv_namespaces": [{ "binding": "AUTH" }],
-  // SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are set with `wrangler secret put`.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "portfolio-now-playing",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	// Holds the Spotify login. The first deploy creates it and fills in its id here.
+	"kv_namespaces": [
+		{
+			"binding": "AUTH",
+			"id": "3b1bae77576a4a60b5808237e84390b0"
+		}
+	],
+	// SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are set with `wrangler secret put`.
 }

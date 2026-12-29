@@ -5,7 +5,9 @@
   "scripts": {
     "typecheck": "tsc",
     "dev": "wrangler dev --ip 127.0.0.1",
-    "deploy": "tsc && wrangler deploy"
+    "deploy": "tsc && wrangler deploy",
+    "set-id": "wrangler secret put SPOTIFY_CLIENT_ID",
+    "set-secret": "wrangler secret put SPOTIFY_CLIENT_SECRET"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261225.1",

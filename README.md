@@ -26,17 +26,17 @@ Both cards load once per page visit. Reload the page to see changes.
 
 All settings are in `live` in [`src/data.ts`](src/data.ts). Lanyard needs `discordId` and membership of its [Discord server](https://discord.gg/UrXF2cfJ7F).
 
-### Music from ListenBrainz (active)
+### Music from ListenBrainz (spare)
 
-Needs no server or key. Connect Spotify in your [ListenBrainz](https://listenbrainz.org) settings and set `listenbrainzUser`.
+Needs no server or key, but was slow to pick up new songs. To use it, connect Spotify in your [ListenBrainz](https://listenbrainz.org) settings, set `listenbrainzUser` and change `musicSource` to `"listenbrainz"`.
 
-### Music from Spotify (spare)
+### Music from Spotify (active)
 
-To use this instead, follow the steps below and change `musicSource` to `"spotify"`. Spotify needs a private login, so a small Cloudflare Worker in [`worker/`](worker) holds it and publishes only the track. The Spotify app's owner needs Spotify Premium.
+Spotify needs a private login, so a small Cloudflare Worker in [`worker/`](worker) holds it and publishes only the track. The Spotify app's owner needs Spotify Premium.
 
 1. In `worker/`, run `npm install`, `npx wrangler login` and `npm run deploy`. Note the `workers.dev` address it prints, and commit the KV id it adds to `wrangler.jsonc`.
 2. Create an app in the [Spotify dashboard](https://developer.spotify.com/dashboard) with the Web API and the redirect URI `https://YOUR-WORKER-ADDRESS/callback`.
-3. Run `npx wrangler secret put SPOTIFY_CLIENT_ID`, then `npx wrangler secret put SPOTIFY_CLIENT_SECRET`.
+3. Run `npm run set-id`, then `npm run set-secret`. Paste each value when prompted, not into the command.
 4. Open `https://YOUR-WORKER-ADDRESS/login` and approve access.
 5. Set `spotifyWorkerUrl` in `src/data.ts`.
 

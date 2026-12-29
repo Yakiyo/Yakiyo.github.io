@@ -14,12 +14,9 @@ export const profile = {
 export const live = {
   discordId: "695307292815654963",
   /** Which source backs up Discord for music. Switch by changing this one value. */
-  musicSource: "listenbrainz" as "spotify" | "listenbrainz",
-  /** Your username on listenbrainz.org. */
+  musicSource: "spotify" as "spotify" | "listenbrainz",
+  /** Only used when musicSource is "listenbrainz". Your username there. */
   listenbrainzUser: "Yakiyo",
-  /**
-   * Only used when musicSource is "spotify". Address of the Worker in /worker,
-   * such as https://portfolio-now-playing.NAME.workers.dev
-   */
-  spotifyWorkerUrl: "",
+  /** Only used when musicSource is "spotify". Address of the Worker in /worker. */
+  spotifyWorkerUrl: "https://portfolio-now-playing.yakiyo-spotify.workers.dev",
 };
