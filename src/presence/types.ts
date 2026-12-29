@@ -6,12 +6,14 @@ export interface Track {
   url?: string;
   /** True while playing, false for the last played track. */
   live: boolean;
-  /** Epoch ms. Only known when the track comes from Discord. */
-  startedAt?: number;
-  endsAt?: number;
   /** Epoch ms. Only set for a last played track. */
   playedAt?: number;
+  /** The song played before this one. Only set for a last played track, if the source knows. */
+  previous?: Track;
 }
+
+/** Looks up the current or last played track, or null when there is none. */
+export type FetchTrack = (signal: AbortSignal) => Promise<Track | null>;
 
 export interface Game {
   name: string;

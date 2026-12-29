@@ -15,23 +15,31 @@ Links, projects and the public IDs for the live cards are in [`src/data.ts`](src
 
 ## Live cards
 
+Both cards load once per page visit. Reload the page to see changes.
+
 | Card | Source |
 | --- | --- |
 | Playing (hidden when no game is running) | Discord activity through [Lanyard](https://github.com/Phineas/lanyard) |
-| Listening | Lanyard's Spotify track, then Last.fm's current track, then the last played one |
+| Listening | Lanyard's Spotify track, then `musicSource`: the current track, or the last played one |
 
-Setup:
+All settings are in `live` in [`src/data.ts`](src/data.ts). Lanyard needs `discordId` and membership of its [Discord server](https://discord.gg/UrXF2cfJ7F).
 
-1. Join the [Lanyard Discord server](https://discord.gg/UrXF2cfJ7F) and set `discordId` in `src/data.ts`.
-2. Connect Spotify to Last.fm and set `lastfmUser` in `src/data.ts`.
-3. Create a [Last.fm API key](https://www.last.fm/api/account/create). Locally, put it in `.env.local`:
+### Music from ListenBrainz (active)
 
-   ```sh
-   VITE_LASTFM_API_KEY=your_key
-   ```
+Needs no server or key. Connect Spotify in your [ListenBrainz](https://listenbrainz.org) settings and set `listenbrainzUser`.
 
-   For the deployed site, add a repository variable with the same name under Settings > Secrets and variables > Actions > Variables.
+### Music from Spotify (spare)
 
-The API key is visible in the published site. It is only used for public reads. Never add the Last.fm shared secret.
+To use this instead, follow the steps below and change `musicSource` to `"spotify"`. Spotify needs a private login, so a small Cloudflare Worker in [`worker/`](worker) holds it and publishes only the track. The Spotify app's owner needs Spotify Premium.
 
-To preview card states in development, open `/?demo=` with `active`, `phone`, `last`, `long`, `idle`, `loading` or `unavailable`.
+1. In `worker/`, run `npm install`, `npx wrangler login` and `npm run deploy`. Note the `workers.dev` address it prints, and commit the KV id it adds to `wrangler.jsonc`.
+2. Create an app in the [Spotify dashboard](https://developer.spotify.com/dashboard) with the Web API and the redirect URI `https://YOUR-WORKER-ADDRESS/callback`.
+3. Run `npx wrangler secret put SPOTIFY_CLIENT_ID`, then `npx wrangler secret put SPOTIFY_CLIENT_SECRET`.
+4. Open `https://YOUR-WORKER-ADDRESS/login` and approve access.
+5. Set `spotifyWorkerUrl` in `src/data.ts`.
+
+Spotify logins expire after 6 months. When the Worker's address shows `login_required`, open `/login` again.
+
+### Previewing states
+
+In development, open `/?demo=` with `active`, `phone`, `last`, `long`, `idle`, `loading` or `unavailable`.

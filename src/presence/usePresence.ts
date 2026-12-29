@@ -1,50 +1,62 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { live } from "../data";
 import { demoPresence } from "./demo";
-import { watchLanyard } from "./lanyard";
-import { watchLastfm } from "./lastfm";
+import { fetchDiscord } from "./lanyard";
+import { fetchTrack } from "./music";
 import { LOADING, UNAVAILABLE, type Live, type Presence, type Track } from "./types";
 
-const hasLanyard = live.discordId !== "";
-const hasLastfm = live.lastfmUser !== "" && live.lastfmKey !== "";
+const TIMEOUT_MS = 10_000;
 
 const demo = import.meta.env.DEV
   ? demoPresence(new URLSearchParams(location.search).get("demo") ?? "")
   : undefined;
 
 /**
- * Discord's track wins because it is instant and has timing. Last.fm covers
- * everything Discord misses, such as listening on a phone, and also supplies
- * the last played track.
+ * Discord's track wins when it has one. The music source covers everything
+ * Discord misses, such as listening on a phone, and the last played track.
  */
-export function pickTrack(discord: Live<Track>, lastfm: Live<Track>): Live<Track> {
+export function pickTrack(discord: Live<Track>, music: Live<Track>): Live<Track> {
+  if (discord.state === "loading") return LOADING;
   if (discord.state === "ready" && discord.value) return discord;
-  if (lastfm.state === "ready" && lastfm.value) return lastfm;
-  if (discord.state === "loading" || lastfm.state === "loading") return LOADING;
-  if (discord.state === "ready" || lastfm.state === "ready") return { state: "ready", value: null };
-  return UNAVAILABLE;
+  if (music.state !== "unavailable") return music;
+  return discord;
 }
 
-/** The only entry point the cards use, so either source can be swapped out here. */
+/** Looks everything up once per page load. The only entry point the cards use. */
 export function usePresence(): Presence {
-  const [discord, setDiscord] = useState<Presence>(() => {
-    const initial = hasLanyard ? LOADING : UNAVAILABLE;
-    return { track: initial, game: initial };
-  });
-  const [lastfm, setLastfm] = useState<Live<Track>>(hasLastfm ? LOADING : UNAVAILABLE);
+  const [discord, setDiscord] = useState<Presence>({ track: LOADING, game: LOADING });
+  const [music, setMusic] = useState<Live<Track>>(LOADING);
 
   useEffect(() => {
-    if (demo || !hasLanyard) return;
-    return watchLanyard(live.discordId, setDiscord);
+    if (demo) return;
+    const abort = new AbortController();
+    const signal = AbortSignal.any([abort.signal, AbortSignal.timeout(TIMEOUT_MS)]);
+
+    const loadDiscord = async () => {
+      let next: Presence = { track: UNAVAILABLE, game: UNAVAILABLE };
+      try {
+        const { track, game } = await fetchDiscord(live.discordId, signal);
+        next = { track: { state: "ready", value: track }, game: { state: "ready", value: game } };
+      } catch {
+        // The cards show the unavailable state.
+      }
+      if (!abort.signal.aborted) setDiscord(next);
+    };
+
+    const loadMusic = async () => {
+      let next: Live<Track> = UNAVAILABLE;
+      try {
+        if (fetchTrack) next = { state: "ready", value: await fetchTrack(signal) };
+      } catch {
+        // The card falls back to whatever Discord knows.
+      }
+      if (!abort.signal.aborted) setMusic(next);
+    };
+
+    void loadDiscord();
+    void loadMusic();
+    return () => abort.abort();
   }, []);
 
-  useEffect(() => {
-    if (demo || !hasLastfm) return;
-    return watchLastfm(live.lastfmUser, live.lastfmKey, setLastfm);
-  }, []);
-
-  return useMemo(
-    () => demo ?? { track: pickTrack(discord.track, lastfm), game: discord.game },
-    [discord, lastfm],
-  );
+  return demo ?? { track: pickTrack(discord.track, music), game: discord.game };
 }

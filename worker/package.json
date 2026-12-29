@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-now-playing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "dev": "wrangler dev --ip 127.0.0.1",
+    "deploy": "tsc && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}

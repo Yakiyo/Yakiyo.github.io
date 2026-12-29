@@ -43,8 +43,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          VITE_LASTFM_API_KEY: ${{ vars.VITE_LASTFM_API_KEY }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

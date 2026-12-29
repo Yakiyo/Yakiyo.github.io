@@ -14,8 +14,6 @@ export function demoPresence(name: string): Presence | undefined {
             album: "Sample album",
             url: "https://open.spotify.com",
             live: true,
-            startedAt: now - 80_000,
-            endsAt: now + 130_000,
           },
         },
         game: {
@@ -40,6 +38,12 @@ export function demoPresence(name: string): Presence | undefined {
             artist: "Sample artist",
             live: false,
             playedAt: now - 7_500_000,
+            previous: {
+              title: "Another sample song with a longer title",
+              artist: "Another artist",
+              live: false,
+              playedAt: now - 7_800_000,
+            },
           },
         },
         game: { state: "ready", value: null },
@@ -54,8 +58,6 @@ export function demoPresence(name: string): Presence | undefined {
             album: "An equally long album name for good measure",
             art: "https://example.invalid/missing.png",
             live: true,
-            startedAt: now - 10_000,
-            endsAt: now + 300_000,
           },
         },
         game: {

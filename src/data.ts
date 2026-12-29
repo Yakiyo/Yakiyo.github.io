@@ -9,10 +9,16 @@ export const profile = {
 
 /** Public identifiers for the live cards. An empty value turns that source off. */
 export const live = {
-  discordId: "",
-  lastfmUser: "",
-  /** Ends up in the published bundle. Only ever used for public, read-only calls. */
-  lastfmKey: import.meta.env.VITE_LASTFM_API_KEY ?? "",
+  discordId: "695307292815654963",
+  /** Which source backs up Discord for music. Switch by changing this one value. */
+  musicSource: "listenbrainz" as "spotify" | "listenbrainz",
+  /** Your username on listenbrainz.org. */
+  listenbrainzUser: "Yakiyo",
+  /**
+   * Only used when musicSource is "spotify". Address of the Worker in /worker,
+   * such as https://portfolio-now-playing.NAME.workers.dev
+   */
+  spotifyWorkerUrl: "",
 };
 
 export interface Project {

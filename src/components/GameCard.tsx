@@ -2,15 +2,14 @@ import { Gamepad2 } from "lucide-react";
 import type { Game } from "../presence/types";
 import { Cover } from "./Cover";
 import { Tile } from "./Tile";
-import { useNow } from "./useNow";
 
-function Elapsed({ since }: { since: number }) {
-  const minutes = Math.max(0, Math.floor((useNow(15_000) - since) / 60_000));
+function elapsed(since: number): string {
+  const minutes = Math.max(0, Math.floor((Date.now() - since) / 60_000));
   const hours = Math.floor(minutes / 60);
-  return <>{hours > 0 ? `${hours}h ${minutes % 60}m` : `${minutes}m`} this session</>;
+  return `${hours > 0 ? `${hours}h ${minutes % 60}m` : `${minutes}m`} this session`;
 }
 
-/** Only rendered while a game is running. */
+/** Only rendered when a game was running as the page loaded. */
 export function GameCard({ game, className = "" }: { game: Game; className?: string }) {
   return (
     <Tile className={`flex flex-col gap-4 ${className}`}>
@@ -26,9 +25,7 @@ export function GameCard({ game, className = "" }: { game: Game; className?: str
           </p>
           {game.detail && <p className="mt-1 truncate text-sm text-soft">{game.detail}</p>}
           {game.startedAt && (
-            <p className="mt-1 text-sm text-soft">
-              <Elapsed since={game.startedAt} />
-            </p>
+            <p className="mt-1 text-sm text-soft">{elapsed(game.startedAt)}</p>
           )}
         </div>
       </div>

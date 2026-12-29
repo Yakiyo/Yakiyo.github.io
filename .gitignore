@@ -19,3 +19,7 @@ logs/
 /.plugins/
 /.opencode-skills/
 .dev/
+
+# Cloudflare Worker
+.wrangler/
+.dev.vars*
