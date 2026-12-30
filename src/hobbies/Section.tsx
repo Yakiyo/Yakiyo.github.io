@@ -63,26 +63,36 @@ function CoverLink({ item }: { item: Item }) {
   );
 }
 
+const top = "flex flex-col gap-3 md:gap-4 lg:flex-row";
 const row = "mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4";
 
 /** `labels` holds the headings, so the layout does not move when the data arrives. */
 export function DataSection({
   id,
   title,
+  source = title,
+  aside,
   data,
   labels,
 }: {
   id: string;
   title: string;
+  /** Named when the data can't be loaded. */
+  source?: string;
+  /** Goes beside the headline numbers, or below them on small screens. */
+  aside?: ReactNode;
   data: Loaded<SectionData>;
   labels: { stats: string[]; lists: string[] };
 }) {
   if (data.state === "unavailable") {
     return (
       <Section id={id} title={title}>
-        <Tile className="[--lift:1.006]">
-          <p className="text-soft">{title} is unavailable right now.</p>
-        </Tile>
+        <div className={top}>
+          <Tile className="flex flex-1 items-center [--lift:1.006]">
+            <p className="text-soft">{source} is unavailable right now.</p>
+          </Tile>
+          {aside}
+        </div>
       </Section>
     );
   }
@@ -93,16 +103,19 @@ export function DataSection({
 
   return (
     <Section id={id} title={title}>
-      <Tile className="[--lift:1.006]">
-        <dl className="flex flex-wrap gap-x-10 gap-y-5">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse justify-end">
-              <dt className="text-sm text-soft">{stat.label}</dt>
-              <dd className="font-display text-3xl font-semibold">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Tile>
+      <div className={top}>
+        <Tile className="flex flex-1 items-center [--lift:1.006]">
+          <dl className="flex flex-wrap gap-x-10 gap-y-5">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
+                <dt className="text-sm text-soft">{stat.label}</dt>
+                <dd className="font-display text-3xl font-semibold">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Tile>
+        {aside}
+      </div>
 
       <div className="mt-3 grid gap-3 md:mt-4 md:gap-4 lg:grid-cols-2">
         {lists.map((list) => (

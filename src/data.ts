@@ -21,11 +21,10 @@ export const live = {
   workerUrl: "https://portfolio-now-playing.yakiyo-spotify.workers.dev",
   /** AniList user id, which stays the same if the username changes. 0 turns the section off. */
   anilistUserId: 763771,
-  /** PlayStation trophy cards from platprices.com. No cards turns the section off. */
+  /** PlayStation trophy card from platprices.com. An empty cardUrl turns it off. */
   platprices: {
-    /** Where clicking a card goes. */
-    profileUrl: "https://platprices.com/",
-    /** For example { src: "https://platprices.com/card/example.png", alt: "My trophy counts" }. */
-    cards: [] as { src: string; alt: string }[],
+    cardUrl: "https://platprices.com/card/bcsnakxvt3-hunter.png",
+    /** Where clicking the card goes. */
+    profileUrl: "https://platprices.com/u/yakiyo35-bcsnakxvt3",
   },
 };

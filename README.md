@@ -51,7 +51,7 @@ In development, open `/?demo=` with `active`, `coding`, `phone`, `last`, `long`,
 [`/hobbies/`](hobbies/index.html) is a second HTML page, built from [`src/hobbies/`](src/hobbies). Its settings are also in `live` in [`src/data.ts`](src/data.ts).
 
 - **AniList:** set `anilistUserId`. To find it, run `{ User(name: "NAME") { id } }` at [anilist.co/graphiql](https://anilist.co/graphiql). No key is needed, but the profile must be public.
-- **PlayStation:** make a free [PlatPrices](https://platprices.com/trophy-card) account, link your PSN account and turn on the trophy cards. Put the picture addresses in `platprices.cards` and your profile address in `platprices.profileUrl`.
+- **PlayStation:** make a free [PlatPrices](https://platprices.com/trophy-card) account, link your PSN account and turn on the trophy cards. Put the address of the 600 by 140 "hunter" card in `platprices.cardUrl` and your profile address in `platprices.profileUrl`.
 - **Steam:** goes through the Worker, which asks Steam at most about once an hour and keeps the last good answer.
   1. Set game details to public in your Steam privacy settings.
   2. Put your 64-bit Steam id in `STEAM_ID` in [`worker/wrangler.jsonc`](worker/wrangler.jsonc).
