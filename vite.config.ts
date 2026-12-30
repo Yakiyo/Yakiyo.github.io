@@ -20,6 +20,8 @@ function markdown(): Plugin {
 
 export default defineConfig({
   base: "/",
+  // Every page needs its HTML file listed here to be part of the build.
+  build: { rolldownOptions: { input: ["index.html", "hobbies/index.html"] } },
   plugins: [
     markdown(),
     pinnedRepos(new URL(profile.github).pathname.slice(1)),

@@ -38,10 +38,22 @@ Spotify needs a private login, so a small Cloudflare Worker in [`worker/`](worke
 2. Create an app in the [Spotify dashboard](https://developer.spotify.com/dashboard) with the Web API and the redirect URI `https://YOUR-WORKER-ADDRESS/callback`.
 3. Run `npm run set-id`, then `npm run set-secret`. Paste each value when prompted, not into the command.
 4. Open `https://YOUR-WORKER-ADDRESS/login` and approve access.
-5. Set `spotifyWorkerUrl` in `src/data.ts`.
+5. Set `workerUrl` in `src/data.ts`.
 
 Spotify logins expire after 6 months. When the Worker's address shows `login_required`, open `/login` again.
 
 ### Previewing states
 
 In development, open `/?demo=` with `active`, `coding`, `phone`, `last`, `long`, `idle`, `loading` or `unavailable`.
+
+## Games and anime page
+
+[`/hobbies/`](hobbies/index.html) is a second HTML page, built from [`src/hobbies/`](src/hobbies). Its settings are also in `live` in [`src/data.ts`](src/data.ts).
+
+- **AniList:** set `anilistUserId`. To find it, run `{ User(name: "NAME") { id } }` at [anilist.co/graphiql](https://anilist.co/graphiql). No key is needed, but the profile must be public.
+- **PlayStation:** make a free [PlatPrices](https://platprices.com/trophy-card) account, link your PSN account and turn on the trophy cards. Put the address of the 600 by 140 "hunter" card in `platprices.cardUrl` and your profile address in `platprices.profileUrl`.
+- **Steam:** goes through the Worker, which asks Steam at most about once an hour and keeps the last good answer.
+  1. Set game details to public in your Steam privacy settings.
+  2. Put your 64-bit Steam id in `STEAM_ID` in [`worker/wrangler.jsonc`](worker/wrangler.jsonc).
+  3. Get a [Steam Web API key](https://steamcommunity.com/dev/apikey). In `worker/`, run `npm run set-steam-key` and paste it when prompted.
+  4. In `worker/`, run `npm run deploy`. The Worker's `/steam` address should then show your games.

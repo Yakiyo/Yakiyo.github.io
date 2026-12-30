@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games and anime | Rayat Bin Nasir</title>
+    <meta name="description" content="What Rayat Bin Nasir has been playing, watching and reading." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yakiyo.is-a.dev/hobbies/" />
+    <meta property="og:title" content="Games and anime | Rayat Bin Nasir" />
+    <meta
+      property="og:description"
+      content="What Rayat Bin Nasir has been playing, watching and reading."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Same as in /index.html. Runs before first paint so the page never flashes the wrong theme.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark" ? saved : system;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/hobbies/main.tsx"></script>
+  </body>
+</html>
