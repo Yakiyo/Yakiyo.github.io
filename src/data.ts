@@ -17,6 +17,15 @@ export const live = {
   musicSource: "spotify" as "spotify" | "listenbrainz",
   /** Only used when musicSource is "listenbrainz". Your username there. */
   listenbrainzUser: "Yakiyo",
-  /** Only used when musicSource is "spotify". Address of the Worker in /worker. */
-  spotifyWorkerUrl: "https://portfolio-now-playing.yakiyo-spotify.workers.dev",
+  /** Address of the Worker in /worker. Serves Steam, and Spotify when that is the musicSource. */
+  workerUrl: "https://portfolio-now-playing.yakiyo-spotify.workers.dev",
+  /** AniList user id, which stays the same if the username changes. 0 turns the section off. */
+  anilistUserId: 763771,
+  /** PlayStation trophy cards from platprices.com. No cards turns the section off. */
+  platprices: {
+    /** Where clicking a card goes. */
+    profileUrl: "https://platprices.com/",
+    /** For example { src: "https://platprices.com/card/example.png", alt: "My trophy counts" }. */
+    cards: [] as { src: string; alt: string }[],
+  },
 };

@@ -4,12 +4,14 @@
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-01",
 	"workers_dev": true,
-	// Holds the Spotify login. The first deploy creates it and fills in its id here.
+	// The 64-bit id of the Steam account to show, such as "76561197960435530".
+	"vars": { "STEAM_ID": "76561199860312348" },
+	// Holds the Spotify login and the last Steam answer. The first deploy creates it and fills in its id here.
 	"kv_namespaces": [
 		{
 			"binding": "AUTH",
 			"id": "3b1bae77576a4a60b5808237e84390b0"
 		}
 	],
-	// SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are set with `wrangler secret put`.
+	// SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and STEAM_API_KEY are set with `wrangler secret put`.
 }

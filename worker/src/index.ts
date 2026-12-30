@@ -1,13 +1,16 @@
 /**
- * Publishes the song playing on one Spotify account, or the last one played.
+ * Publishes the song playing on one Spotify account, or the last one played,
+ * and the playtime of one Steam account.
  *
  *   GET /          the track, as JSON
+ *   GET /steam     Steam games and playtime, as JSON
  *   GET /login     connects the account; open it again when the login expires
  *   GET /callback  where Spotify returns to after /login
  */
 
-interface Env {
-  AUTH: KVNamespace;
+import { steamStats, type SteamEnv } from "./steam";
+
+interface Env extends SteamEnv {
   SPOTIFY_CLIENT_ID: string;
   SPOTIFY_CLIENT_SECRET: string;
 }
@@ -177,6 +180,11 @@ async function nowPlaying(env: Env): Promise<Response> {
   }
 }
 
+async function steam(env: Env): Promise<Response> {
+  const stats = await steamStats(env);
+  return stats ? json(stats) : json({ error: "steam_unavailable" }, 502);
+}
+
 const COOKIE = "login_state";
 const COOKIE_FLAGS = "Path=/callback; HttpOnly; Secure; SameSite=Lax";
 
@@ -245,6 +253,7 @@ export default {
     const url = new URL(request.url);
     if (request.method !== "GET") return new Response("Method not allowed", { status: 405 });
     if (url.pathname === "/") return nowPlaying(env);
+    if (url.pathname === "/steam") return steam(env);
     if (url.pathname === "/login") return login(env, url.origin);
     if (url.pathname === "/callback") return callback(request, env, url);
     return new Response("Not found", { status: 404 });

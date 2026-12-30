@@ -5,7 +5,7 @@ import { spotify } from "./spotify";
 
 /** Each source, or undefined while its setting in data.ts is empty. */
 const sources: Record<typeof live.musicSource, FetchTrack | undefined> = {
-  spotify: live.spotifyWorkerUrl ? spotify(live.spotifyWorkerUrl) : undefined,
+  spotify: live.workerUrl ? spotify(live.workerUrl) : undefined,
   listenbrainz: live.listenbrainzUser ? listenbrainz(live.listenbrainzUser) : undefined,
 };
 
